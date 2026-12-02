@@ -292,7 +292,7 @@ enum {
 struct {
     bool fixed_membership;
     bool parent_dependent;
-    Uri parent_room<V>;
+    opaque parent_room<V>;
     bool multi_device;
     optional<uint32> max_clients;
     optional<uint32> max_users;
@@ -494,7 +494,7 @@ AssetPolicy AssetPolicyUpdate;
 The `max_image`, `max_audio`, `max_video`, and `max_attachment` fields indicate the maximum size in bytes of the corresponding assets that will be accepted.
 These amounts could be further limited at the client according to local policy or at the upload location based on various forms of authorization and quotas.
 
-The following paragraph refers to fields that use the `MediaType` struct defined in {{Section 6.2.2 of !I-D.ietf-mls-extensions}}.
+The following paragraph refers to fields that use the `MediaType` and `MediaTypeList` structs defined in {{Section 6.2.2 of !I-D.ietf-mls-extensions}}.
 `forbidden_media_types` is a list of media types (type and subtype) that are not allowed at all in the room.
 If present, `permitted_media_types` is a list of media types that are permitted.
 When it is present, media types MUST be one of the entries in the `permitted_media_types` list, and MUST NOT be in the `forbidden_media_types` list.
@@ -1850,7 +1850,7 @@ PreAuthData PreAuthUpdate;
 struct {
     bool fixed_membership;
     bool parent_dependent;
-    Uri parent_room<V>;
+    opaque parent_room<V>;
     bool multi_device;
     optional<uint32> max_clients;
     optional<uint32> max_users;
