@@ -12,23 +12,23 @@ More Instant Messaging Interoperability (MIMI) Working Group. It describes
 several independent properties and policy attributes which can be combined
 to model a wide range of chat and multimedia conference types. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="room policy" name="keyword">
 <meta content="draft-ietf-mimi-room-policy-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.8.2
+    wcwidth 0.9.4
 -->
 <link href="draft-ietf-mimi-room-policy.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -64,7 +64,6 @@ to model a wide range of chat and multimedia conference types.
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -113,7 +112,6 @@ to model a wide range of chat and multimedia conference types.
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -178,7 +176,6 @@ to model a wide range of chat and multimedia conference types.
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1032,7 +1029,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1047,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">MIMI Room Policy</td>
-<td class="right">July 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Mahy</td>
-<td class="center">Expires 7 January 2027</td>
+<td class="center">Expires 5 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1064,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-ietf-mimi-room-policy-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-07-06" class="published">6 July 2026</time>
+<time datetime="2026-12-02" class="published">2 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-01-07">7 January 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-05">5 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1122,7 +1119,7 @@ to model a wide range of chat and multimedia conference types.<a href="#section-
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 January 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 5 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1361,7 +1358,7 @@ but not requiring read-message notifications), while constraining other
 choices (for example, prohibiting self-deleting messages). Individual
 users can examine the room policy to determine if it is consistent with
 policies they accept either before or immediately on joining a room.
-<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-arch-02#section-4.4" class="relref">Section 4.4</a> of [<a href="#I-D.ietf-mimi-arch" class="cite xref">I-D.ietf-mimi-arch</a>]</span><a href="#section-1-1" class="pilcrow">¶</a></p>
+<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-arch-03#section-4.4" class="relref">Section 4.4</a> of [<a href="#I-D.ietf-mimi-arch" class="cite xref">I-D.ietf-mimi-arch</a>]</span><a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">Making rooms interoperable across existing clients is challenging, as rooms
 and clients can support different policies and capabilities across vendors
 and providers. Our goal is to balance the policy and authorization goals of
@@ -1446,7 +1443,7 @@ A more detailed discussion is in the description of the specific capabilities in
 <p id="section-3-9">RoleData is the format of the <code>data</code> field inside the ComponentData struct for the Role-Based Access Control component in the <code>app_data_dictionary</code> GroupContext extension defined in <span>[<a href="#I-D.ietf-mls-extensions" class="cite xref">I-D.ietf-mls-extensions</a>]</span>.<a href="#section-3-9" class="pilcrow">¶</a></p>
 <div class="lang-tls-presentation sourcecode" id="section-3-10">
 <pre>
-/* See MIMI Capability Types IANA registry */
+/* See MIMI Role Capabilities IANA registry */
 uint16 CapabilityType;
 
 struct {
@@ -1460,9 +1457,9 @@ struct {
   opaque role_description&lt;V&gt;;
   CapabilityType role_capabilities&lt;V&gt;;
   uint32 minimum_participants_constraint;
-  optional uint32 maximum_participants_constraint;
+  optional&lt;uint32&gt; maximum_participants_constraint;
   uint32 minimum_active_participants_constraint;
-  optional uint32 maximum_active_participants_constraint;
+  optional&lt;uint32&gt; maximum_active_participants_constraint;
   SingleSourceRoleChangeTargets authorized_role_changes&lt;V&gt;;
 } Role;
 
@@ -1523,7 +1520,7 @@ struct {
 
 struct {
   /* when all claims in the claimset are satisfied, the claimset */
-  */ is satisfied */
+  /* is satisfied */
   Claim claimset&lt;V&gt;;
   Role target_role;
 } PreAuthRoleEntry;
@@ -1547,7 +1544,7 @@ If the contents of the <code>update</code> field are valid and if the proposer i
 <p id="section-4-10">Because the Preauthorized users component usually authorizes non-members, it is also a natural choice for providing concrete authorization for policy enforcing systems incorporated into or which run in coordination with the MIMI Hub provider or specific MLS Distribution Services. For example, a preauthorized role could allow the Hub to remove participants and to ban them, but not to add any users or devices. This unifies the authorization model for members and non-members.<a href="#section-4-10" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="base-room-policy-component-syntax">
+<div id="base-policy">
 <section id="section-5">
       <h2 id="name-base-room-policy-component-">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-base-room-policy-component-" class="section-name selfRef">Base Room policy component syntax</a>
@@ -1563,7 +1560,7 @@ Only a single fixed-membership room can exist for any unique set of participants
 <p id="section-5-3">In rooms with <code>parent_dependent</code> set to true (a parent-dependent room), the list of participants of the room <span class="bcp14">MUST</span> be a strict subset of the participants of the parent room.
 If a user leaves or is removed from the parent room, that user is automatically removed from any parent-dependent rooms of that parent.
 A parent-dependent room is always hosted on the same Hub as the parent room.<a href="#section-5-3" class="pilcrow">¶</a></p>
-<p id="section-5-4">If <code>parent-dependent</code> is true, the <code>parent_room</code> <span class="bcp14">MUST</span> be set with the room ID of the parent. Otherwise the field is zero-length.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<p id="section-5-4">If <code>parent_dependent</code> is true, the <code>parent_room</code> <span class="bcp14">MUST</span> be set with the room ID of the parent. Otherwise the field is zero-length.<a href="#section-5-4" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-5-5.1">
           <p id="section-5-5.1.1">Note: A room can be both <code>fixed_membership</code> and <code>parent_dependent</code>, for example, for room used for a multi-media call of clients in a Group DM.<a href="#section-5-5.1.1" class="pilcrow">¶</a></p>
@@ -1582,15 +1579,15 @@ enum {
 
 struct {
     bool fixed_membership;
-    bool parent_dependant;
-    Uri parent_room&lt;V&gt;;
+    bool parent_dependent;
+    opaque parent_room&lt;V&gt;;
     bool multi_device;
-    optional uint32 max_clients;
-    optional uint32 max_users;
+    optional&lt;uint32&gt; max_clients;
+    optional&lt;uint32&gt; max_users;
     bool pseudonyms_allowed;
     bool persistent_room;
     bool discoverable;
-    Component policy_component_ids&lt;V&gt;;
+    ComponentID policy_component_ids&lt;V&gt;;
 } BaseRoomPolicy;
 
 BaseRoomPolicy BaseRoomData;
@@ -1599,7 +1596,7 @@ BaseRoomPolicy BaseRoomUpdate;
 </div>
 <p id="section-5-9">If <code>pseudonyms_allowed</code> is true, clients in the MLS group are free to use pseudonymous identifiers in their MLS credentials.
 Otherwise the policy of the room is that "real" long-term identifiers are required in MLS credentials in the room's corresponding MLS group.<a href="#section-5-9" class="pilcrow">¶</a></p>
-<p id="section-5-10">If <code>persistent_room</code> is false, the room will be automatically inaccsessible when the corresponding MLS group is destroyed (when there are no clients in the group).
+<p id="section-5-10">If <code>persistent_room</code> is false, the room will be automatically inaccessible when the corresponding MLS group is destroyed (when there are no clients in the group).
 If <code>persistent_room</code> is true, the room policy will remain and a client whose user has appropriate authorization can create a new MLS group for the same room.<a href="#section-5-10" class="pilcrow">¶</a></p>
 <p id="section-5-11">If <code>discoverable</code> is true, the room is searchable in some way.
 Presumably this means that if <code>discoverable</code> is false, the only way to join the room in a client user interface is to be added by an administrator or to use a joining link.<a href="#section-5-11" class="pilcrow">¶</a></p>
@@ -1691,11 +1688,11 @@ struct {
         </h3>
 <p id="section-6.3-1">Link preview policy is concerned with the safe rendering of explicit or implicit hyperlinks in the text of an instant message.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
 <p id="section-6.3-2">The <code>autodetect_hyperlinks_in_text</code> setting indicates if a message composer is expected to detect hyperlinks from text which resembles links (ex: <code>http://example.com</code>).
-The value of <code>autodetect_hyperlinks_in_text</code> <span class="bcp14">MUST NOT</span> be <code>mandatory</code>.
-The <code>send_link_previews</code> setting indicates if the sender of a message including a link preview (a desirable feature, but a malicious sender could generate a preview inconsistent with the actual link content) is mandatory, optional, or forbidden.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
-<p id="section-6.3-3">The <code>automatic_link_previews</code> setting indicates if the receiver of a message generating link previews (a desirable feature, but a potential privacy concern) is mandatory, optional, or forbidden.
-The <code>link_preview_proxy_use</code> setting indicates if using a specialized link preview proxy is mandatory, optional, or forbidden when link previews are generated.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
-<p id="section-6.3-4">The <code>link_preview_proxy</code> setting <span class="bcp14">MUST</span> include the URI of a link preview proxy if <code>link_preview_proxy_use</code> is <code>mandatory</code> or <code>optional</code>.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
+The value of <code>autodetect_hyperlinks_in_text</code> <span class="bcp14">MUST NOT</span> be <code>required</code>.
+The <code>send_link_previews</code> setting indicates if the sender of a message including a link preview (a desirable feature, but a malicious sender could generate a preview inconsistent with the actual link content) is required, optional, or forbidden.<a href="#section-6.3-2" class="pilcrow">¶</a></p>
+<p id="section-6.3-3">The <code>automatic_link_previews</code> setting indicates if the receiver of a message generating link previews (a desirable feature, but a potential privacy concern) is required, optional, or forbidden.
+The <code>link_preview_proxy_use</code> setting indicates if using a specialized link preview proxy is required, optional, or forbidden when link previews are generated.<a href="#section-6.3-3" class="pilcrow">¶</a></p>
+<p id="section-6.3-4">The <code>link_preview_proxy</code> setting <span class="bcp14">MUST</span> include the URI of a link preview proxy if <code>link_preview_proxy_use</code> is <code>required</code> or <code>optional</code>.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
 <div class="lang-tls sourcecode" id="section-6.3-5">
 <pre>
 struct {
@@ -1704,7 +1701,7 @@ struct {
   Optionality automatic_link_previews;
   Optionality link_preview_proxy_use;
   select (link_preview_proxy_use) {
-    case mandatory:
+    case required:
       Uri link_preview_proxy&lt;V&gt;;
     case optional:
       Uri link_preview_proxy&lt;V&gt;;
@@ -1727,16 +1724,16 @@ LinkPreviewPolicy LinkPreviewPolicyUpdate;
 <p id="section-6.4-1">Assets refer to attached files, images, audio files, and video files.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
 <p id="section-6.4-2">The <code>asset_upload_location</code> could be <code>unspecified</code>, indicating any location; <code>localProvider</code>, indicating that each client uploads assets to its local provider; or <code>hub</code>, indicating that all clients upload assets to the hub.
 Using <code>localProvider</code> is <span class="bcp14">RECOMMENDED</span>.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
-<p id="section-6.4-3">The <code>asset_upload_domains</code> is a list of <code>asset_upload_destinations</code> per <code>provider</code> domain name.
-If the <code>asset_upload_location</code> is <code>hub</code>, only one <code>provider</code> matching the hub domain is present in <code>asset_upload_domains</code>.<a href="#section-6.4-3" class="pilcrow">¶</a></p>
-<p id="section-6.4-4">Unless <code>asset_upload_location</code> is <code>unspecified</code>, the clients verify that assets in the host part of the <code>url</code> of any MIMI content <span>[<a href="#I-D.ietf-mimi-content" class="cite xref">I-D.ietf-mimi-content</a>]</span> ExternalPart corresponds to an entry in <code>asset_upload_domains</code>.
-If the <code>asset_upload_location</code> is <code>localProvider</code> the <code>asset_upload_domains</code> list is from the <code>provider</code> domain name that exactly matches the sender URI domain name.<a href="#section-6.4-4" class="pilcrow">¶</a></p>
+<p id="section-6.4-3">The <code>upload_domains</code> is a list of <code>asset_upload_destinations</code> per <code>provider</code> domain name.
+If the <code>asset_upload_location</code> is <code>hub</code>, only one <code>provider</code> matching the hub domain is present in <code>upload_domains</code>.<a href="#section-6.4-3" class="pilcrow">¶</a></p>
+<p id="section-6.4-4">Unless <code>asset_upload_location</code> is <code>unspecified</code>, the clients verify that assets in the host part of the <code>url</code> of any MIMI content <span>[<a href="#I-D.ietf-mimi-content" class="cite xref">I-D.ietf-mimi-content</a>]</span> ExternalPart corresponds to an entry in <code>upload_domains</code>.
+If the <code>asset_upload_location</code> is <code>localProvider</code> the <code>upload_domains</code> list is from the <code>provider</code> domain name that exactly matches the sender URI domain name.<a href="#section-6.4-4" class="pilcrow">¶</a></p>
 <p id="section-6.4-5"><code>download_privacy</code> describes the mechanisms acceptable for downloading assets.
-The <code>allowed_download_types</code> and <code>forbidden_download_types</code> specify the download mechanisms which are are allowed and forbidden, respectively.
+The <code>allowed_download_types</code> and <code>forbidden_download_types</code> specify the download mechanisms which are allowed and forbidden, respectively.
 The <code>default_download_type</code> is the default or suggested download mechanism.
-<code>direct</code> refers to client direct download as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-06#section-5.10.1" class="relref">Section 5.10.1</a> of [<a href="#I-D.ietf-mimi-protocol" class="cite xref">I-D.ietf-mimi-protocol</a>]</span>.
-<code>hubProxy</code> refers to client download through a proxy on the hub as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-06#section-5.10.2" class="relref">Section 5.10.2</a> of [<a href="#I-D.ietf-mimi-protocol" class="cite xref">I-D.ietf-mimi-protocol</a>]</span>.
-<code>ohttp</code> refers to client download through Oblivious HTTP <span>[<a href="#RFC9458" class="cite xref">RFC9458</a>]</span> through the hub as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-06#section-5.10.3" class="relref">Section 5.10.3</a> of [<a href="#I-D.ietf-mimi-protocol" class="cite xref">I-D.ietf-mimi-protocol</a>]</span>.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
+<code>direct</code> refers to client direct download as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-07#section-5.10.1" class="relref">Section 5.10.1</a> of [<a href="#I-D.ietf-mimi-protocol" class="cite xref">I-D.ietf-mimi-protocol</a>]</span>.
+<code>hubProxy</code> refers to client download through a proxy on the hub as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-07#section-5.10.2" class="relref">Section 5.10.2</a> of [<a href="#I-D.ietf-mimi-protocol" class="cite xref">I-D.ietf-mimi-protocol</a>]</span>.
+<code>ohttp</code> refers to client download through Oblivious HTTP <span>[<a href="#RFC9458" class="cite xref">RFC9458</a>]</span> through the hub as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-07#section-5.10.3" class="relref">Section 5.10.3</a> of [<a href="#I-D.ietf-mimi-protocol" class="cite xref">I-D.ietf-mimi-protocol</a>]</span>.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
 <div class="lang-tls sourcecode" id="section-6.4-6">
 <pre>
 enum {
@@ -1777,16 +1774,16 @@ struct {
   uint64 max_video;
   uint64 max_attachment;
   MediaType forbidden_media_types&lt;V&gt;;
-  optional&lt;MediaType&gt; permitted_media_types&lt;V&gt;;
+  optional&lt;MediaTypeList&gt; permitted_media_types;
 } AssetPolicy;
 
 AssetPolicy AssetPolicyData;
 AssetPolicy AssetPolicyUpdate;
 </pre><a href="#section-6.4-6" class="pilcrow">¶</a>
 </div>
-<p id="section-6.4-7">The <code>max_image</code>, <code>max_audio</code>, <code>max_video</code>, and <code>max_attachment</code> fields indication the maximum size in bytes of the corresponding assets that will be accepted.
+<p id="section-6.4-7">The <code>max_image</code>, <code>max_audio</code>, <code>max_video</code>, and <code>max_attachment</code> fields indicate the maximum size in bytes of the corresponding assets that will be accepted.
 These amounts could be further limited at the client according to local policy or at the upload location based on various forms of authorization and quotas.<a href="#section-6.4-7" class="pilcrow">¶</a></p>
-<p id="section-6.4-8">The following paragraph refers to fields that use the <code>MediaType</code> struct defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-10#section-6.2.2" class="relref">Section 6.2.2</a> of [<a href="#I-D.ietf-mls-extensions" class="cite xref">I-D.ietf-mls-extensions</a>]</span>.
+<p id="section-6.4-8">The following paragraph refers to fields that use the <code>MediaType</code> and <code>MediaTypeList</code> structs defined in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-11#section-6.2.2" class="relref">Section 6.2.2</a> of [<a href="#I-D.ietf-mls-extensions" class="cite xref">I-D.ietf-mls-extensions</a>]</span>.
 <code>forbidden_media_types</code> is a list of media types (type and subtype) that are not allowed at all in the room.
 If present, <code>permitted_media_types</code> is a list of media types that are permitted.
 When it is present, media types <span class="bcp14">MUST</span> be one of the entries in the <code>permitted_media_types</code> list, and <span class="bcp14">MUST NOT</span> be in the <code>forbidden_media_types</code> list.
@@ -1811,7 +1808,7 @@ If logging is optional and there is at least one <code>logging_client</code> the
 struct {
   Optionality logging;
   select (logging) {
-    case mandatory:
+    case required:
       Uri logging_clients&lt;V&gt;;
       Uri machine_readable_policy;
       Uri human_readable_policy;
@@ -1838,7 +1835,7 @@ LoggingPolicy LoggingPolicyUpdate;
 <p id="section-6.6-1">One of the most requested features of instant messaging systems is that new joiners can view some or all of the message history before joining.
 While useful, it has serious implications to the privacy of existing members, and substantially weakens forward secrecy (FS) (See <span><a href="https://rfc-editor.org/rfc/rfc9750#section-8.2.2" class="relref">Section 8.2.2</a> of [<a href="#RFC9750" class="cite xref">RFC9750</a>]</span>).<a href="#section-6.6-1" class="pilcrow">¶</a></p>
 <p id="section-6.6-2">Inside the HistoryPolicy, if <code>history_sharing</code> is forbidden, this means that clients (including bots) are expected to not to share chat history with new joiners, in which case <code>roles_that_can_share</code> is empty, <code>automatically_share</code> is false, and <code>max_time_period</code> is zero.
-Otherwise <code>roles_that_can_share</code> is a list of roles that are authorized to share history (for example, only admins and owners can share). The role index zero (non-participant) and one (banned) cannot be used in the <code>who_can_share</code> list, nor can any role where <code>max_active_participants</code> is zero.
+Otherwise <code>roles_that_can_share</code> is a list of roles that are authorized to share history (for example, only admins and owners can share). The role index zero (non-participant) and one (banned) cannot be used in the <code>roles_that_can_share</code> list, nor can any role where <code>maximum_active_participants_constraint</code> is zero.
 If <code>automatically_share</code> is true, clients can share history with new joiners without user initiation.
 The history that is shared is limited to <code>max_time_period</code> seconds worth of history.<a href="#section-6.6-2" class="pilcrow">¶</a></p>
 <div class="lang-tls sourcecode" id="section-6.6-3">
@@ -1846,7 +1843,7 @@ The history that is shared is limited to <code>max_time_period</code> seconds wo
 struct {
   Optionality history_sharing;
   select (history_sharing) {
-    case mandatory:
+    case required:
       uint32 roles_that_can_share&lt;V&gt;;
       bool automatically_share;
       uint32 max_time_period;
@@ -1919,14 +1916,14 @@ The <code>default_expiration_duration</code> optionally indicates a preferred du
 struct {
   Optionality expiring_messages;
   select (expiring_messages) {
-    case mandatory:
+    case required:
       uint32 min_expiration_duration;
       uint32 max_expiration_duration;
-      optional uint32 default_expiration_duration;
+      optional&lt;uint32&gt; default_expiration_duration;
     case optional:
       uint32 min_expiration_duration;
       uint32 max_expiration_duration;
-      optional uint32 default_expiration_duration;
+      optional&lt;uint32&gt; default_expiration_duration;
     case forbidden:
       struct {};
   }
@@ -2106,7 +2103,7 @@ struct {
   PendingProposalPolicy pending_proposal_policy;
   MinDefaultMaxTime LeafNode_update_time;
   AppMessagePolicy app_message_policy;
-  unit64 max_kp_lifetime;
+  uint64 max_kp_lifetime;
   uint64 max_credential_lifetime;
   uint64 resumption_psk_lifetime;
   MinDefaultMaxTime sender_nonce_keypair_lifetime;
@@ -2370,10 +2367,10 @@ preview.<a href="#section-8.3-2.18.1" class="pilcrow">¶</a></p>
         </h3>
 <ul class="normal">
 <li class="normal" id="section-8.4-1.1">
-            <p id="section-8.4-1.1.1"><code>canUploadAttachment</code> - the holder can upload a file with the "attachent" disposition.<a href="#section-8.4-1.1.1" class="pilcrow">¶</a></p>
+            <p id="section-8.4-1.1.1"><code>canUploadAttachment</code> - the holder can upload a file with the "attachment" disposition.<a href="#section-8.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.4-1.2">
-            <p id="section-8.4-1.2.1"><code>canDownloadAttachment</code> - the holder can download a file with the "attachent" disposition.<a href="#section-8.4-1.2.1" class="pilcrow">¶</a></p>
+            <p id="section-8.4-1.2.1"><code>canDownloadAttachment</code> - the holder can download a file with the "attachment" disposition.<a href="#section-8.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-8.4-1.3">
             <p id="section-8.4-1.3.1"><code>canUploadImage</code> - the holder can upload a file with the media type of "image" and the disposition of "render"<a href="#section-8.4-1.3.1" class="pilcrow">¶</a></p>
@@ -2545,7 +2542,7 @@ TODO More Security<a href="#section-9-1" class="pilcrow">¶</a></p>
         <h3 id="name-new-mls-application-compone">
 <a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-new-mls-application-compone" class="section-name selfRef">New MLS application components</a>
         </h3>
-<p id="section-10.1-1">This document registers the following MLS Component Types per <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-10#section-7.5" class="relref">Section 7.5</a> of [<a href="#I-D.ietf-mls-extensions" class="cite xref">I-D.ietf-mls-extensions</a>]</span>.<a href="#section-10.1-1" class="pilcrow">¶</a></p>
+<p id="section-10.1-1">This document registers the following MLS Component Types per <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-11#section-7.5" class="relref">Section 7.5</a> of [<a href="#I-D.ietf-mls-extensions" class="cite xref">I-D.ietf-mls-extensions</a>]</span>.<a href="#section-10.1-1" class="pilcrow">¶</a></p>
 <div id="mlsoperationalpolicy-mls-component-type">
 <section id="section-10.1.1">
           <h4 id="name-mls_operational_policy-mls-">
@@ -2637,7 +2634,7 @@ TODO More Security<a href="#section-9-1" class="pilcrow">¶</a></p>
               <p id="section-10.1.4-1.4.1">Recommended: Y<a href="#section-10.1.4-1.4.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-10.1.4-1.5">
-              <p id="section-10.1.4-1.5.1">Reference: <a href="#preauth" class="auto internal xref">Section 4</a> of RFCXXXX<a href="#section-10.1.4-1.5.1" class="pilcrow">¶</a></p>
+              <p id="section-10.1.4-1.5.1">Reference: <a href="#base-policy" class="auto internal xref">Section 5</a> of RFCXXXX<a href="#section-10.1.4-1.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -2867,7 +2864,7 @@ TODO More Security<a href="#section-9-1" class="pilcrow">¶</a></p>
         </h3>
 <p id="section-10.2-1">This document requests the creation of a new IANA "MIMI Role Capabilities" registry.
 The registry should be under the heading of "More Instant Messaging Interoperability (MIMI)".
-Assignments to this registry in the range 0x0000 to 0xF000 are via Specification Required policy <span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span> using the MIMI Designated Experts.
+Assignments to this registry in the range 0x0000 to 0xEFFF are via Specification Required policy <span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span> using the MIMI Designated Experts.
 Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-10.2-1" class="pilcrow">¶</a></p>
 <p id="section-10.2-2">Template:<a href="#section-10.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -2948,7 +2945,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x000b</td>
-              <td class="text-left" rowspan="1" colspan="1">canUnBan</td>
+              <td class="text-left" rowspan="1" colspan="1">canUnban</td>
               <td class="text-left" rowspan="1" colspan="1">RFCXXXX</td>
             </tr>
             <tr>
@@ -3295,19 +3292,19 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
 <dl class="references">
 <dt id="I-D.ietf-mimi-arch">[I-D.ietf-mimi-arch]</dt>
         <dd>
-<span class="refAuthor">Barnes, R.</span>, <span class="refTitle">"An Architecture for More Instant Messaging Interoperability (MIMI)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mimi-arch-02</span>, <time datetime="2025-10-20" class="refDate">20 October 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-arch-02">https://datatracker.ietf.org/doc/html/draft-ietf-mimi-arch-02</a>&gt;</span>. </dd>
+<span class="refAuthor">Barnes, R.</span>, <span class="refTitle">"An Architecture for More Instant Messaging Interoperability (MIMI)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mimi-arch-03</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-arch-03">https://datatracker.ietf.org/doc/html/draft-ietf-mimi-arch-03</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-mimi-content">[I-D.ietf-mimi-content]</dt>
         <dd>
-<span class="refAuthor">Mahy, R.</span>, <span class="refTitle">"More Instant Messaging Interoperability (MIMI) message content"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mimi-content-09</span>, <time datetime="2026-07-04" class="refDate">4 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-content-09">https://datatracker.ietf.org/doc/html/draft-ietf-mimi-content-09</a>&gt;</span>. </dd>
+<span class="refAuthor">Mahy, R.</span>, <span class="refTitle">"More Instant Messaging Interoperability (MIMI) message content"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mimi-content-10</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-content-10">https://datatracker.ietf.org/doc/html/draft-ietf-mimi-content-10</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-mimi-protocol">[I-D.ietf-mimi-protocol]</dt>
         <dd>
-<span class="refAuthor">Barnes, R.</span>, <span class="refAuthor">Hodgson, M.</span>, <span class="refAuthor">Kohbrok, K.</span>, <span class="refAuthor">Mahy, R.</span>, <span class="refAuthor">Ralston, T.</span>, and <span class="refAuthor">R. Robert</span>, <span class="refTitle">"More Instant Messaging Interoperability (MIMI) using HTTPS and MLS"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mimi-protocol-06</span>, <time datetime="2026-04-25" class="refDate">25 April 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-06">https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-06</a>&gt;</span>. </dd>
+<span class="refAuthor">Barnes, R.</span>, <span class="refAuthor">Hodgson, M.</span>, <span class="refAuthor">Kohbrok, K.</span>, <span class="refAuthor">Mahy, R.</span>, <span class="refAuthor">Ralston, T.</span>, and <span class="refAuthor">R. Robert</span>, <span class="refTitle">"More Instant Messaging Interoperability (MIMI) using HTTPS and MLS"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mimi-protocol-07</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-07">https://datatracker.ietf.org/doc/html/draft-ietf-mimi-protocol-07</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-mls-extensions">[I-D.ietf-mls-extensions]</dt>
         <dd>
-<span class="refAuthor">Robert, R.</span>, <span class="refTitle">"The Messaging Layer Security (MLS) Extensions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mls-extensions-10</span>, <time datetime="2026-07-06" class="refDate">6 July 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-10">https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-10</a>&gt;</span>. </dd>
+<span class="refAuthor">Robert, R.</span>, <span class="refTitle">"The Messaging Layer Security (MLS) Extensions"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-mls-extensions-11</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-11">https://datatracker.ietf.org/doc/html/draft-ietf-mls-extensions-11</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -3336,7 +3333,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
 <dl class="references">
 <dt id="I-D.mahy-mimi-message-status">[I-D.mahy-mimi-message-status]</dt>
         <dd>
-<span class="refAuthor">Mahy, R.</span>, <span class="refTitle">"A Message Status format for the More Instant Messaging Interoperability (MIMI) content format"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-mahy-mimi-message-status-01</span>, <time datetime="2026-03-02" class="refDate">2 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-mahy-mimi-message-status-01">https://datatracker.ietf.org/doc/html/draft-mahy-mimi-message-status-01</a>&gt;</span>. </dd>
+<span class="refAuthor">Mahy, R.</span>, <span class="refTitle">"A Message Status format for the More Instant Messaging Interoperability (MIMI) content format"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-mahy-mimi-message-status-02</span>, <time datetime="2026-11-01" class="refDate">1 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-mahy-mimi-message-status-02">https://datatracker.ietf.org/doc/html/draft-mahy-mimi-message-status-02</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9458">[RFC9458]</dt>
         <dd>
@@ -3585,7 +3582,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
                     <p id="appendix-A.1-2.4.2.2.2.2.1">canBan<a href="#appendix-A.1-2.4.2.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.1-2.4.2.2.2.3">
-                    <p id="appendix-A.1-2.4.2.2.2.3.1">canUnBan<a href="#appendix-A.1-2.4.2.2.2.3.1" class="pilcrow">¶</a></p>
+                    <p id="appendix-A.1-2.4.2.2.2.3.1">canUnban<a href="#appendix-A.1-2.4.2.2.2.3.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.1-2.4.2.2.2.4">
                     <p id="appendix-A.1-2.4.2.2.2.4.1">canKick<a href="#appendix-A.1-2.4.2.2.2.4.1" class="pilcrow">¶</a></p>
@@ -3751,7 +3748,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
         <h3 id="name-strictly-administered-room">
 <a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-strictly-administered-room" class="section-name selfRef">Strictly administered room</a>
         </h3>
-<p id="appendix-A.2-1">This is an example set of role policies, which is suitable for friends and family rooms and small groups of peers in a workgroup or club.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<p id="appendix-A.2-1">This is an example set of role policies for a room where only administrators can add other users. Other users join with a join code or through preauthorization.<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A.2-2.1">
             <p id="appendix-A.2-2.1.1">no_role<a href="#appendix-A.2-2.1.1" class="pilcrow">¶</a></p>
@@ -3968,7 +3965,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
                     <p id="appendix-A.2-2.4.2.2.2.4.1">canBan<a href="#appendix-A.2-2.4.2.2.2.4.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.2-2.4.2.2.2.5">
-                    <p id="appendix-A.2-2.4.2.2.2.5.1">canUnBan<a href="#appendix-A.2-2.4.2.2.2.5.1" class="pilcrow">¶</a></p>
+                    <p id="appendix-A.2-2.4.2.2.2.5.1">canUnban<a href="#appendix-A.2-2.4.2.2.2.5.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.2-2.4.2.2.2.6">
                     <p id="appendix-A.2-2.4.2.2.2.6.1">canKick<a href="#appendix-A.2-2.4.2.2.2.6.1" class="pilcrow">¶</a></p>
@@ -4365,7 +4362,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
                 <p id="appendix-A.3-1.5.2.2.1">authorized capabilities<a href="#appendix-A.3-1.5.2.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A.3-1.5.2.2.2.1">
-                    <p id="appendix-A.3-1.5.2.2.2.1.1">(include all the capabilities authorized for a speaker)<a href="#appendix-A.3-1.5.2.2.2.1.1" class="pilcrow">¶</a></p>
+                    <p id="appendix-A.3-1.5.2.2.2.1.1">(include all the capabilities authorized for an attendee)<a href="#appendix-A.3-1.5.2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.3-1.5.2.2.2.2">
                     <p id="appendix-A.3-1.5.2.2.2.2.1">canSendMessage<a href="#appendix-A.3-1.5.2.2.2.2.1" class="pilcrow">¶</a></p>
@@ -4431,7 +4428,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
                 <p id="appendix-A.3-1.6.2.2.1">authorized capabilities<a href="#appendix-A.3-1.6.2.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="appendix-A.3-1.6.2.2.2.1">
-                    <p id="appendix-A.3-1.6.2.2.2.1.1">(include all the capabilities authorized for an ordinary_user)<a href="#appendix-A.3-1.6.2.2.2.1.1" class="pilcrow">¶</a></p>
+                    <p id="appendix-A.3-1.6.2.2.2.1.1">(include all the capabilities authorized for a speaker)<a href="#appendix-A.3-1.6.2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.3-1.6.2.2.2.2">
                     <p id="appendix-A.3-1.6.2.2.2.2.1">canAddParticipant<a href="#appendix-A.3-1.6.2.2.2.2.1" class="pilcrow">¶</a></p>
@@ -4443,7 +4440,7 @@ Assignments in the range 0xF000 to 0xFFFF are for private use.<a href="#section-
                     <p id="appendix-A.3-1.6.2.2.2.4.1">canBan<a href="#appendix-A.3-1.6.2.2.2.4.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.3-1.6.2.2.2.5">
-                    <p id="appendix-A.3-1.6.2.2.2.5.1">canUnBan<a href="#appendix-A.3-1.6.2.2.2.5.1" class="pilcrow">¶</a></p>
+                    <p id="appendix-A.3-1.6.2.2.2.5.1">canUnban<a href="#appendix-A.3-1.6.2.2.2.5.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.3-1.6.2.2.2.6">
                     <p id="appendix-A.3-1.6.2.2.2.6.1">canKick<a href="#appendix-A.3-1.6.2.2.2.6.1" class="pilcrow">¶</a></p>
@@ -5037,7 +5034,7 @@ The non-host orgs do not have the <code>canChangeOwnRole</code> and <code>canJoi
                     <p id="appendix-A.4-2.9.2.2.2.1.1">(include all the capabilities authorized for org_a_admin)<a href="#appendix-A.4-2.9.2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.4-2.9.2.2.2.2">
-                    <p id="appendix-A.4-2.9.2.2.2.2.1">canUnBan<a href="#appendix-A.4-2.9.2.2.2.2.1" class="pilcrow">¶</a></p>
+                    <p id="appendix-A.4-2.9.2.2.2.2.1">canUnban<a href="#appendix-A.4-2.9.2.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
                   <li class="normal" id="appendix-A.4-2.9.2.2.2.3">
                     <p id="appendix-A.4-2.9.2.2.2.3.1">canDeleteOtherReaction<a href="#appendix-A.4-2.9.2.2.2.3.1" class="pilcrow">¶</a></p>
@@ -5204,7 +5201,7 @@ enum {
 } Optionality;
 
 
-/* See MIMI Capability Types IANA registry */
+/* See MIMI Role Capabilities IANA registry */
 uint16 CapabilityType;
 
 struct {
@@ -5218,9 +5215,9 @@ struct {
   opaque role_description&lt;V&gt;;
   CapabilityType role_capabilities&lt;V&gt;;
   uint32 minimum_participants_constraint;
-  optional uint32 maximum_participants_constraint;
+  optional&lt;uint32&gt; maximum_participants_constraint;
   uint32 minimum_active_participants_constraint;
-  optional uint32 maximum_active_participants_constraint;
+  optional&lt;uint32&gt; maximum_active_participants_constraint;
   SingleSourceRoleChangeTargets authorized_role_changes&lt;V&gt;;
 } Role;
 
@@ -5247,7 +5244,7 @@ struct {
 
 struct {
   /* when all claims in the claimset are satisfied, the claimset */
-  */ is satisfied */
+  /* is satisfied */
   Claim claimset&lt;V&gt;;
   Role target_role;
 } PreAuthRoleEntry;
@@ -5262,15 +5259,15 @@ PreAuthData PreAuthUpdate;
 
 struct {
     bool fixed_membership;
-    bool parent_dependant;
-    Uri parent_room&lt;V&gt;;
+    bool parent_dependent;
+    opaque parent_room&lt;V&gt;;
     bool multi_device;
-    optional uint32 max_clients;
-    optional uint32 max_users;
+    optional&lt;uint32&gt; max_clients;
+    optional&lt;uint32&gt; max_users;
     bool pseudonyms_allowed;
     bool persistent_room;
     bool discoverable;
-    Component policy_component_ids&lt;V&gt;;
+    ComponentID policy_component_ids&lt;V&gt;;
 } BaseRoomPolicy;
 
 BaseRoomPolicy BaseRoomData;
@@ -5314,7 +5311,7 @@ struct {
   Optionality automatic_link_previews;
   Optionality link_preview_proxy_use;
   select (link_preview_proxy_use) {
-    case mandatory:
+    case required:
       Uri link_preview_proxy&lt;V&gt;;
     case optional:
       Uri link_preview_proxy&lt;V&gt;;
@@ -5361,7 +5358,7 @@ struct {
   uint64 max_video;
   uint64 max_attachment;
   MediaType forbidden_media_types&lt;V&gt;;
-  optional&lt;MediaType&gt; permitted_media_types&lt;V&gt;;
+  optional&lt;MediaTypeList&gt; permitted_media_types;
 } AssetPolicy;
 
 AssetPolicy AssetPolicyData;
@@ -5371,7 +5368,7 @@ AssetPolicy AssetPolicyUpdate;
 struct {
   Optionality logging;
   select (logging) {
-    case mandatory:
+    case required:
       Uri logging_clients&lt;V&gt;;
       Uri machine_readable_policy;
       Uri human_readable_policy;
@@ -5391,7 +5388,7 @@ LoggingPolicy LoggingPolicyUpdate;
 struct {
   Optionality history_sharing;
   select (history_sharing) {
-    case mandatory:
+    case required:
       uint32 roles_that_can_share&lt;V&gt;;
       bool automatically_share;
       uint32 max_time_period;
@@ -5429,14 +5426,14 @@ BotPolicy BotPolicyUpdate;
 struct {
   Optionality expiring_messages;
   select (expiring_messages) {
-    case mandatory:
+    case required:
       uint32 min_expiration_duration;
       uint32 max_expiration_duration;
-      optional uint32 default_expiration_duration;
+      optional&lt;uint32&gt; default_expiration_duration;
     case optional:
       uint32 min_expiration_duration;
       uint32 max_expiration_duration;
-      optional uint32 default_expiration_duration;
+      optional&lt;uint32&gt; default_expiration_duration;
     case forbidden:
       struct {};
   }
@@ -5503,7 +5500,7 @@ struct {
   PendingProposalPolicy pending_proposal_policy;
   MinDefaultMaxTime LeafNode_update_time;
   AppMessagePolicy app_message_policy;
-  unit64 max_kp_lifetime;
+  uint64 max_kp_lifetime;
   uint64 max_credential_lifetime;
   uint64 resumption_psk_lifetime;
   MinDefaultMaxTime sender_nonce_keypair_lifetime;

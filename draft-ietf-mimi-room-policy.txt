@@ -4,8 +4,8 @@
 
 More Instant Messaging Interoperability                          R. Mahy
 Internet-Draft                            Rohan Mahy Consulting Services
-Intended status: Informational                               6 July 2026
-Expires: 7 January 2027
+Intended status: Informational                           2 December 2026
+Expires: 5 June 2027
 
 
    Room Policy for the More Instant Messaging Interoperability (MIMI)
@@ -52,7 +52,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 January 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -263,7 +263,7 @@ Table of Contents
    app_data_dictionary GroupContext extension defined in
    [I-D.ietf-mls-extensions].
 
-   /* See MIMI Capability Types IANA registry */
+   /* See MIMI Role Capabilities IANA registry */
    uint16 CapabilityType;
 
    struct {
@@ -277,9 +277,9 @@ Table of Contents
      opaque role_description<V>;
      CapabilityType role_capabilities<V>;
      uint32 minimum_participants_constraint;
-     optional uint32 maximum_participants_constraint;
+     optional<uint32> maximum_participants_constraint;
      uint32 minimum_active_participants_constraint;
-     optional uint32 maximum_active_participants_constraint;
+     optional<uint32> maximum_active_participants_constraint;
      SingleSourceRoleChangeTargets authorized_role_changes<V>;
    } Role;
 
@@ -354,7 +354,7 @@ Table of Contents
 
    struct {
      /* when all claims in the claimset are satisfied, the claimset */
-     */ is satisfied */
+     /* is satisfied */
      Claim claimset<V>;
      Role target_role;
    } PreAuthRoleEntry;
@@ -417,7 +417,7 @@ Table of Contents
    dependent rooms of that parent.  A parent-dependent room is always
    hosted on the same Hub as the parent room.
 
-   If parent-dependent is true, the parent_room MUST be set with the
+   If parent_dependent is true, the parent_room MUST be set with the
    room ID of the parent.  Otherwise the field is zero-length.
 
       Note: A room can be both fixed_membership and parent_dependent,
@@ -440,15 +440,15 @@ Table of Contents
 
    struct {
        bool fixed_membership;
-       bool parent_dependant;
-       Uri parent_room<V>;
+       bool parent_dependent;
+       opaque parent_room<V>;
        bool multi_device;
-       optional uint32 max_clients;
-       optional uint32 max_users;
+       optional<uint32> max_clients;
+       optional<uint32> max_users;
        bool pseudonyms_allowed;
        bool persistent_room;
        bool discoverable;
-       Component policy_component_ids<V>;
+       ComponentID policy_component_ids<V>;
    } BaseRoomPolicy;
 
    BaseRoomPolicy BaseRoomData;
@@ -460,7 +460,7 @@ Table of Contents
    in MLS credentials in the room's corresponding MLS group.
 
    If persistent_room is false, the room will be automatically
-   inaccsessible when the corresponding MLS group is destroyed (when
+   inaccessible when the corresponding MLS group is destroyed (when
    there are no clients in the group).  If persistent_room is true, the
    room policy will remain and a client whose user has appropriate
    authorization can create a new MLS group for the same room.
@@ -560,21 +560,21 @@ Table of Contents
    The autodetect_hyperlinks_in_text setting indicates if a message
    composer is expected to detect hyperlinks from text which resembles
    links (ex: http://example.com).  The value of
-   autodetect_hyperlinks_in_text MUST NOT be mandatory.  The
+   autodetect_hyperlinks_in_text MUST NOT be required.  The
    send_link_previews setting indicates if the sender of a message
    including a link preview (a desirable feature, but a malicious sender
    could generate a preview inconsistent with the actual link content)
-   is mandatory, optional, or forbidden.
+   is required, optional, or forbidden.
 
    The automatic_link_previews setting indicates if the receiver of a
    message generating link previews (a desirable feature, but a
-   potential privacy concern) is mandatory, optional, or forbidden.  The
+   potential privacy concern) is required, optional, or forbidden.  The
    link_preview_proxy_use setting indicates if using a specialized link
-   preview proxy is mandatory, optional, or forbidden when link previews
+   preview proxy is required, optional, or forbidden when link previews
    are generated.
 
    The link_preview_proxy setting MUST include the URI of a link preview
-   proxy if link_preview_proxy_use is mandatory or optional.
+   proxy if link_preview_proxy_use is required or optional.
 
    struct {
      Optionality autodetect_hyperlinks_in_text;
@@ -582,7 +582,7 @@ Table of Contents
      Optionality automatic_link_previews;
      Optionality link_preview_proxy_use;
      select (link_preview_proxy_use) {
-       case mandatory:
+       case required:
          Uri link_preview_proxy<V>;
        case optional:
          Uri link_preview_proxy<V>;
@@ -603,20 +603,20 @@ Table of Contents
    to its local provider; or hub, indicating that all clients upload
    assets to the hub.  Using localProvider is RECOMMENDED.
 
-   The asset_upload_domains is a list of asset_upload_destinations per
+   The upload_domains is a list of asset_upload_destinations per
    provider domain name.  If the asset_upload_location is hub, only one
-   provider matching the hub domain is present in asset_upload_domains.
+   provider matching the hub domain is present in upload_domains.
 
    Unless asset_upload_location is unspecified, the clients verify that
    assets in the host part of the url of any MIMI content
    [I-D.ietf-mimi-content] ExternalPart corresponds to an entry in
-   asset_upload_domains.  If the asset_upload_location is localProvider
-   the asset_upload_domains list is from the provider domain name that
-   exactly matches the sender URI domain name.
+   upload_domains.  If the asset_upload_location is localProvider the
+   upload_domains list is from the provider domain name that exactly
+   matches the sender URI domain name.
 
    download_privacy describes the mechanisms acceptable for downloading
    assets.  The allowed_download_types and forbidden_download_types
-   specify the download mechanisms which are are allowed and forbidden,
+   specify the download mechanisms which are allowed and forbidden,
    respectively.  The default_download_type is the default or suggested
    download mechanism. direct refers to client direct download as
    described in Section 5.10.1 of [I-D.ietf-mimi-protocol]. hubProxy
@@ -663,25 +663,25 @@ Table of Contents
      uint64 max_video;
      uint64 max_attachment;
      MediaType forbidden_media_types<V>;
-     optional<MediaType> permitted_media_types<V>;
+     optional<MediaTypeList> permitted_media_types;
    } AssetPolicy;
 
    AssetPolicy AssetPolicyData;
    AssetPolicy AssetPolicyUpdate;
 
    The max_image, max_audio, max_video, and max_attachment fields
-   indication the maximum size in bytes of the corresponding assets that
+   indicate the maximum size in bytes of the corresponding assets that
    will be accepted.  These amounts could be further limited at the
    client according to local policy or at the upload location based on
    various forms of authorization and quotas.
 
-   The following paragraph refers to fields that use the MediaType
-   struct defined in Section 6.2.2 of [I-D.ietf-mls-extensions].
-   forbidden_media_types is a list of media types (type and subtype)
-   that are not allowed at all in the room.  If present,
-   permitted_media_types is a list of media types that are permitted.
-   When it is present, media types MUST be one of the entries in the
-   permitted_media_types list, and MUST NOT be in the
+   The following paragraph refers to fields that use the MediaType and
+   MediaTypeList structs defined in Section 6.2.2 of
+   [I-D.ietf-mls-extensions]. forbidden_media_types is a list of media
+   types (type and subtype) that are not allowed at all in the room.  If
+   present, permitted_media_types is a list of media types that are
+   permitted.  When it is present, media types MUST be one of the
+   entries in the permitted_media_types list, and MUST NOT be in the
    forbidden_media_types list.  If a media type with no parameters (for
    example, text/markdown) is present in one of these lists, that entry
    matches all media types of that type and subtype that contain
@@ -709,7 +709,7 @@ Table of Contents
    struct {
      Optionality logging;
      select (logging) {
-       case mandatory:
+       case required:
          Uri logging_clients<V>;
          Uri machine_readable_policy;
          Uri human_readable_policy;
@@ -740,16 +740,16 @@ Table of Contents
    Otherwise roles_that_can_share is a list of roles that are authorized
    to share history (for example, only admins and owners can share).
    The role index zero (non-participant) and one (banned) cannot be used
-   in the who_can_share list, nor can any role where
-   max_active_participants is zero.  If automatically_share is true,
-   clients can share history with new joiners without user initiation.
-   The history that is shared is limited to max_time_period seconds
-   worth of history.
+   in the roles_that_can_share list, nor can any role where
+   maximum_active_participants_constraint is zero.  If
+   automatically_share is true, clients can share history with new
+   joiners without user initiation.  The history that is shared is
+   limited to max_time_period seconds worth of history.
 
    struct {
      Optionality history_sharing;
      select (history_sharing) {
-       case mandatory:
+       case required:
          uint32 roles_that_can_share<V>;
          bool automatically_share;
          uint32 max_time_period;
@@ -836,14 +836,14 @@ Table of Contents
    struct {
      Optionality expiring_messages;
      select (expiring_messages) {
-       case mandatory:
+       case required:
          uint32 min_expiration_duration;
          uint32 max_expiration_duration;
-         optional uint32 default_expiration_duration;
+         optional<uint32> default_expiration_duration;
        case optional:
          uint32 min_expiration_duration;
          uint32 max_expiration_duration;
-         optional uint32 default_expiration_duration;
+         optional<uint32> default_expiration_duration;
        case forbidden:
          struct {};
      }
@@ -998,7 +998,7 @@ Table of Contents
      PendingProposalPolicy pending_proposal_policy;
      MinDefaultMaxTime LeafNode_update_time;
      AppMessagePolicy app_message_policy;
-     unit64 max_kp_lifetime;
+     uint64 max_kp_lifetime;
      uint64 max_credential_lifetime;
      uint64 resumption_psk_lifetime;
      MinDefaultMaxTime sender_nonce_keypair_lifetime;
@@ -1291,10 +1291,10 @@ Table of Contents
 8.4.  Asset Capabilities
 
    *  canUploadAttachment - the holder can upload a file with the
-      "attachent" disposition.
+      "attachment" disposition.
 
    *  canDownloadAttachment - the holder can download a file with the
-      "attachent" disposition.
+      "attachment" disposition.
 
    *  canUploadImage - the holder can upload a file with the media type
       of "image" and the disposition of "render"
@@ -1464,7 +1464,7 @@ Table of Contents
 
    *  Recommended: Y
 
-   *  Reference: Section 4 of RFCXXXX
+   *  Reference: Section 5 of RFCXXXX
 
 10.1.5.  status_notification_policy MLS Component Type
 
@@ -1579,7 +1579,7 @@ Table of Contents
    This document requests the creation of a new IANA "MIMI Role
    Capabilities" registry.  The registry should be under the heading of
    "More Instant Messaging Interoperability (MIMI)".  Assignments to
-   this registry in the range 0x0000 to 0xF000 are via Specification
+   this registry in the range 0x0000 to 0xEFFF are via Specification
    Required policy [RFC8126] using the MIMI Designated Experts.
    Assignments in the range 0xF000 to 0xFFFF are for private use.
 
@@ -1616,7 +1616,7 @@ Table of Contents
     +--------+--------------------------------------------+-----------+
     | 0x000a | canBan                                     | RFCXXXX   |
     +--------+--------------------------------------------+-----------+
-    | 0x000b | canUnBan                                   | RFCXXXX   |
+    | 0x000b | canUnban                                   | RFCXXXX   |
     +--------+--------------------------------------------+-----------+
     | 0x000c | canKick                                    | RFCXXXX   |
     +--------+--------------------------------------------+-----------+
@@ -1758,31 +1758,31 @@ Table of Contents
    [I-D.ietf-mimi-arch]
               Barnes, R., "An Architecture for More Instant Messaging
               Interoperability (MIMI)", Work in Progress, Internet-
-              Draft, draft-ietf-mimi-arch-02, 20 October 2025,
+              Draft, draft-ietf-mimi-arch-03, 6 July 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-mimi-
-              arch-02>.
+              arch-03>.
 
    [I-D.ietf-mimi-content]
               Mahy, R., "More Instant Messaging Interoperability (MIMI)
               message content", Work in Progress, Internet-Draft, draft-
-              ietf-mimi-content-09, 4 July 2026,
+              ietf-mimi-content-10, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-mimi-
-              content-09>.
+              content-10>.
 
    [I-D.ietf-mimi-protocol]
               Barnes, R., Hodgson, M., Kohbrok, K., Mahy, R., Ralston,
               T., and R. Robert, "More Instant Messaging
               Interoperability (MIMI) using HTTPS and MLS", Work in
-              Progress, Internet-Draft, draft-ietf-mimi-protocol-06, 25
-              April 2026, <https://datatracker.ietf.org/doc/html/draft-
-              ietf-mimi-protocol-06>.
+              Progress, Internet-Draft, draft-ietf-mimi-protocol-07, 2
+              November 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-mimi-protocol-07>.
 
    [I-D.ietf-mls-extensions]
               Robert, R., "The Messaging Layer Security (MLS)
               Extensions", Work in Progress, Internet-Draft, draft-ietf-
-              mls-extensions-10, 6 July 2026,
+              mls-extensions-11, 2 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-mls-
-              extensions-10>.
+              extensions-11>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1809,8 +1809,9 @@ Table of Contents
               Mahy, R., "A Message Status format for the More Instant
               Messaging Interoperability (MIMI) content format", Work in
               Progress, Internet-Draft, draft-mahy-mimi-message-status-
-              01, 2 March 2026, <https://datatracker.ietf.org/doc/html/
-              draft-mahy-mimi-message-status-01>.
+              02, 1 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-mahy-mimi-
+              message-status-02>.
 
    [RFC9458]  Thomson, M. and C. A. Wood, "Oblivious HTTP", RFC 9458,
               DOI 10.17487/RFC9458, January 2024,
@@ -1968,7 +1969,7 @@ A.1.  Cooperatively administered room
 
          o  canBan
 
-         o  canUnBan
+         o  canUnban
 
          o  canKick
 
@@ -2068,9 +2069,9 @@ A.1.  Cooperatively administered room
 
 A.2.  Strictly administered room
 
-   This is an example set of role policies, which is suitable for
-   friends and family rooms and small groups of peers in a workgroup or
-   club.
+   This is an example set of role policies for a room where only
+   administrators can add other users.  Other users join with a join
+   code or through preauthorization.
 
    *  no_role
 
@@ -2205,7 +2206,7 @@ A.2.  Strictly administered room
 
          o  canBan
 
-         o  canUnBan
+         o  canUnban
 
          o  canKick
 
@@ -2443,7 +2444,7 @@ A.3.  Moderated room
 
       -  authorized capabilities
 
-         o  (include all the capabilities authorized for a speaker)
+         o  (include all the capabilities authorized for an attendee)
 
          o  canSendMessage
 
@@ -2483,8 +2484,7 @@ A.3.  Moderated room
 
       -  authorized capabilities
 
-         o  (include all the capabilities authorized for an
-            ordinary_user)
+         o  (include all the capabilities authorized for a speaker)
 
          o  canAddParticipant
 
@@ -2492,7 +2492,7 @@ A.3.  Moderated room
 
          o  canBan
 
-         o  canUnBan
+         o  canUnban
 
          o  canKick
 
@@ -2857,7 +2857,7 @@ A.4.  Multi-organization administered room
 
          o  (include all the capabilities authorized for org_a_admin)
 
-         o  canUnBan
+         o  canUnban
 
          o  canDeleteOtherReaction
 
@@ -2967,7 +2967,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
    } Optionality;
 
 
-   /* See MIMI Capability Types IANA registry */
+   /* See MIMI Role Capabilities IANA registry */
    uint16 CapabilityType;
 
    struct {
@@ -2981,9 +2981,9 @@ Appendix B.  Complete TLS Presentation Language Syntax
      opaque role_description<V>;
      CapabilityType role_capabilities<V>;
      uint32 minimum_participants_constraint;
-     optional uint32 maximum_participants_constraint;
+     optional<uint32> maximum_participants_constraint;
      uint32 minimum_active_participants_constraint;
-     optional uint32 maximum_active_participants_constraint;
+     optional<uint32> maximum_active_participants_constraint;
      SingleSourceRoleChangeTargets authorized_role_changes<V>;
    } Role;
 
@@ -3010,7 +3010,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
 
    struct {
      /* when all claims in the claimset are satisfied, the claimset */
-     */ is satisfied */
+     /* is satisfied */
      Claim claimset<V>;
      Role target_role;
    } PreAuthRoleEntry;
@@ -3025,15 +3025,15 @@ Appendix B.  Complete TLS Presentation Language Syntax
 
    struct {
        bool fixed_membership;
-       bool parent_dependant;
-       Uri parent_room<V>;
+       bool parent_dependent;
+       opaque parent_room<V>;
        bool multi_device;
-       optional uint32 max_clients;
-       optional uint32 max_users;
+       optional<uint32> max_clients;
+       optional<uint32> max_users;
        bool pseudonyms_allowed;
        bool persistent_room;
        bool discoverable;
-       Component policy_component_ids<V>;
+       ComponentID policy_component_ids<V>;
    } BaseRoomPolicy;
 
    BaseRoomPolicy BaseRoomData;
@@ -3077,7 +3077,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
      Optionality automatic_link_previews;
      Optionality link_preview_proxy_use;
      select (link_preview_proxy_use) {
-       case mandatory:
+       case required:
          Uri link_preview_proxy<V>;
        case optional:
          Uri link_preview_proxy<V>;
@@ -3124,7 +3124,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
      uint64 max_video;
      uint64 max_attachment;
      MediaType forbidden_media_types<V>;
-     optional<MediaType> permitted_media_types<V>;
+     optional<MediaTypeList> permitted_media_types;
    } AssetPolicy;
 
    AssetPolicy AssetPolicyData;
@@ -3134,7 +3134,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
    struct {
      Optionality logging;
      select (logging) {
-       case mandatory:
+       case required:
          Uri logging_clients<V>;
          Uri machine_readable_policy;
          Uri human_readable_policy;
@@ -3154,7 +3154,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
    struct {
      Optionality history_sharing;
      select (history_sharing) {
-       case mandatory:
+       case required:
          uint32 roles_that_can_share<V>;
          bool automatically_share;
          uint32 max_time_period;
@@ -3192,14 +3192,14 @@ Appendix B.  Complete TLS Presentation Language Syntax
    struct {
      Optionality expiring_messages;
      select (expiring_messages) {
-       case mandatory:
+       case required:
          uint32 min_expiration_duration;
          uint32 max_expiration_duration;
-         optional uint32 default_expiration_duration;
+         optional<uint32> default_expiration_duration;
        case optional:
          uint32 min_expiration_duration;
          uint32 max_expiration_duration;
-         optional uint32 default_expiration_duration;
+         optional<uint32> default_expiration_duration;
        case forbidden:
          struct {};
      }
@@ -3266,7 +3266,7 @@ Appendix B.  Complete TLS Presentation Language Syntax
      PendingProposalPolicy pending_proposal_policy;
      MinDefaultMaxTime LeafNode_update_time;
      AppMessagePolicy app_message_policy;
-     unit64 max_kp_lifetime;
+     uint64 max_kp_lifetime;
      uint64 max_credential_lifetime;
      uint64 resumption_psk_lifetime;
      MinDefaultMaxTime sender_nonce_keypair_lifetime;
