@@ -135,6 +135,11 @@ Some examples are provided in {{role-examples}}.
 RoleData is the format of the `data` field inside the ComponentData struct for the Role-Based Access Control component in the `app_data_dictionary` GroupContext extension defined in {{!I-D.ietf-mls-extensions}}.
 
 ~~~ tls-presentation
+/* a sequence of valid UTF8 without nulls */
+struct {
+  opaque string<V>;
+} UTF8String;
+
 /* See MIMI Role Capabilities IANA registry */
 uint16 CapabilityType;
 
@@ -145,8 +150,8 @@ struct {
 
 struct {
   uint32 role_index;
-  opaque role_name<V>;
-  opaque role_description<V>;
+  UTF8String role_name;
+  UTF8String role_description;
   CapabilityType role_capabilities<V>;
   uint32 minimum_participants_constraint;
   optional<uint32> maximum_participants_constraint;
@@ -590,8 +595,8 @@ Users could set policies to reject or leave groups with bots rights that are inc
 
 ~~~ tls
 struct {
-  opaque name<V>;
-  opaque description<V>;
+  UTF8String name;
+  UTF8String description;
   Uri homepage;
   bool local_client_bot;
   uint32 bot_role_index;
@@ -1785,6 +1790,11 @@ struct {
   opaque domain<V>;
 } DomainName;
 
+/* a sequence of valid UTF8 without nulls */
+struct {
+  opaque string<V>;
+} UTF8String;
+
 enum {
   optional(0),
   required(1),
@@ -1802,8 +1812,8 @@ struct {
 
 struct {
   uint32 role_index;
-  opaque role_name<V>;
-  opaque role_description<V>;
+  UTF8String role_name;
+  UTF8String role_description;
   CapabilityType role_capabilities<V>;
   uint32 minimum_participants_constraint;
   optional<uint32> maximum_participants_constraint;
@@ -1997,8 +2007,8 @@ HistoryPolicy HistoryPolicyUpdate;
 
 
 struct {
-  opaque name<V>;
-  opaque description<V>;
+  UTF8String name;
+  UTF8String description;
   Uri homepage;
   bool local_client_bot;
   uint32 bot_role_index;
