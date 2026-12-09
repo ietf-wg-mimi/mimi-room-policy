@@ -856,11 +856,6 @@ The membership capabilities below allow authorized holders to update the Partici
   Adding clients for that unbanned user is *not* authorized by this capability.
   The authorization of this capability is identical to the `canChangeUserRole` capability, except that the `from_role_index` for the unbanned user MUST be 1, and the `role_name` of role 1 MUST be "banned".
 
-### Subgroups
-
-- `canCreateSubgroup` - the holder of this capability can create a parent-dependent room whose parent is this room.
-  The Hub hosting this room enforces this capability.
-
 
 ## Adjust metadata
 
@@ -945,6 +940,7 @@ The following capability names are reserved for possible future use
 - `canDeleteJoinCode`
 - `canKnock`
 - `canAcceptKnock`
+- `canCreateSubgroup`
 - `canSendDirectMessage`
 - `canTargetMessage`
 - `canChangeOwnName`
@@ -1118,7 +1114,7 @@ Template:
 | 0x000e | canAcceptKnock (reserved)                  | RFCXXXX   |
 | 0x000f | canChangeUserRole                          | RFCXXXX   |
 | 0x0010 | canChangeOwnRole                           | RFCXXXX   |
-| 0x0011 | canCreateSubgroup                          | RFCXXXX   |
+| 0x0011 | canCreateSubgroup (reserved)               | RFCXXXX   |
 | 0x0012 | canJoinFromParent                          | RFCXXXX   |
 | 0x0100 | canSendMessage                             | RFCXXXX   |
 | 0x0101 | canReceiveMessage                          | RFCXXXX   |
