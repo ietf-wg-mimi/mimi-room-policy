@@ -764,6 +764,8 @@ OperationalParameters OperationalParametersData;
 OperationalParameters OperationalParametersUpdate;
 ~~~
 
+All times in OperationalParameters are in seconds, except `minimum_delay_ms` and `maximum_delay_ms`, which are in milliseconds.
+
 
 
 
