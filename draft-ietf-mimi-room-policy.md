@@ -135,6 +135,11 @@ Some examples are provided in {{role-examples}}.
 RoleData is the format of the `data` field inside the ComponentData struct for the Role-Based Access Control component in the `app_data_dictionary` GroupContext extension defined in {{!I-D.ietf-mls-extensions}}.
 
 ~~~ tls-presentation
+/* a sequence of valid UTF8 without nulls */
+struct {
+  opaque string<V>;
+} UTF8String;
+
 /* See MIMI Role Capabilities IANA registry */
 uint16 CapabilityType;
 
@@ -145,8 +150,8 @@ struct {
 
 struct {
   uint32 role_index;
-  opaque role_name<V>;
-  opaque role_description<V>;
+  UTF8String role_name;
+  UTF8String role_description;
   CapabilityType role_capabilities<V>;
   uint32 minimum_participants_constraint;
   optional<uint32> maximum_participants_constraint;
@@ -183,6 +188,7 @@ PreAuthData is the format of the `data` field inside the ComponentData struct fo
 
 The individual `PreAuthRoleEntry` rules in `PreAuthData` are consulted one at a time.
 A `PreAuthRoleEntry` matches for a requester when every `Claim.claim_id` has a corresponding claim in the requester's MLS Credential which exactly matches the corresponding `claim_value`.
+A `PreAuthRoleEntry` with an empty `claimset` therefore matches every requester.
 When the rules in a Preauthorized users struct match multiple roles, the requesting client receives the first role which matches its claims.
 
 > **TODO**: refactor Claims
@@ -260,14 +266,16 @@ The rest of the rules about membership (the bulk) are expressed using roles {{ro
 
 Rooms with `fixed_membership` set to true (fixed-membership rooms) have the list of participants specified when they are created.
 While clients of existing participants can be added, other users cannot be added, so none of its non-zero, non-banned roles can contain the `canAddParticipant` capability.
-Ordinary users cannot leave or be removed, however a user can remove all its clients from the associated MLS group.
+Participants cannot leave or be removed, so none of its non-zero, non-banned roles can contain the `canRemoveSelf` or `canRemoveParticipant` capability.
+However, a user can remove all its clients from the associated MLS group.
 The most common case of a fixed-membership room is a 1:1 conversation.
 This room membership style is used to implement Direct Message (DM) and Group DM features.
 Only a single fixed-membership room can exist for any unique set of participants.
 
-In rooms with `parent_dependent` set to true (a parent-dependent room), the list of participants of the room MUST be a strict subset of the participants of the parent room.
+In rooms with `parent_dependent` set to true (a parent-dependent room), the list of participants of the room MUST be a subset of the participants of the parent room.
 If a user leaves or is removed from the parent room, that user is automatically removed from any parent-dependent rooms of that parent.
 A parent-dependent room is always hosted on the same Hub as the parent room.
+The rule that only a single fixed-membership room can exist for any unique set of participants does not apply to parent-dependent rooms.
 
 If `parent_dependent` is true, the `parent_room` MUST be set with the room ID of the parent. Otherwise the field is zero-length.
 
@@ -356,7 +364,6 @@ The format for delivery notifications and read receipts is described in {{?I-D.m
 Inside the JoinLinkPolicy are several fields that describe the behavior of new join links.
 
 If the `on_request` field is true, a maximum of one joining link will be persisted in the room policy; the client will need to fetch a joining link out-of-band or generate a valid one for itself before a new one can be generated.
-If present, the URI in `link_requests` can be used by the client to request an invite code.
 
 If the `on_request` field is false, multiple joining links can be generated and persisted.
 If links can be generated for multiple users, `multiuser` is true.
@@ -511,6 +518,7 @@ If `logging` is forbidden then the other fields are empty.
 If logging is required, the list of `logging_clients` needs to contain at least one logging URI.
 Each provider should have no more than one logging client at a time in a room.
 The `machine_readable_policy` and `human_readable_policy` fields optionally contain pointers to the owning provider's machine readable and human readable logging policies, respectively.
+A zero-length URI in either field means there is no pointer to that policy.
 If logging is optional and there is at least one `logging_client` then logging is active for the room.
 
 ~~~ tls
@@ -589,8 +597,8 @@ Users could set policies to reject or leave groups with bots rights that are inc
 
 ~~~ tls
 struct {
-  opaque name<V>;
-  opaque description<V>;
+  UTF8String name;
+  UTF8String description;
   Uri homepage;
   bool local_client_bot;
   uint32 bot_role_index;
@@ -755,6 +763,8 @@ struct {
 OperationalParameters OperationalParametersData;
 OperationalParameters OperationalParametersUpdate;
 ~~~
+
+All times in OperationalParameters are in seconds, except `minimum_delay_ms` and `maximum_delay_ms`, which are in milliseconds.
 
 
 
@@ -1252,8 +1262,6 @@ This is an example set of role policies, which is suitable for friends and famil
       - canBan
       - canUnban
       - canKick
-      - canRevokeVoice
-      - canGrantVoice
       - canChangeUserRole
       - canDeleteOtherMessage
       - canEditOtherTopic
@@ -1784,6 +1792,11 @@ struct {
   opaque domain<V>;
 } DomainName;
 
+/* a sequence of valid UTF8 without nulls */
+struct {
+  opaque string<V>;
+} UTF8String;
+
 enum {
   optional(0),
   required(1),
@@ -1801,8 +1814,8 @@ struct {
 
 struct {
   uint32 role_index;
-  opaque role_name<V>;
-  opaque role_description<V>;
+  UTF8String role_name;
+  UTF8String role_description;
   CapabilityType role_capabilities<V>;
   uint32 minimum_participants_constraint;
   optional<uint32> maximum_participants_constraint;
@@ -1996,8 +2009,8 @@ HistoryPolicy HistoryPolicyUpdate;
 
 
 struct {
-  opaque name<V>;
-  opaque description<V>;
+  UTF8String name;
+  UTF8String description;
   Uri homepage;
   bool local_client_bot;
   uint32 bot_role_index;
