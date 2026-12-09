@@ -1262,8 +1262,6 @@ This is an example set of role policies, which is suitable for friends and famil
       - canBan
       - canUnban
       - canKick
-      - canRevokeVoice
-      - canGrantVoice
       - canChangeUserRole
       - canDeleteOtherMessage
       - canEditOtherTopic
