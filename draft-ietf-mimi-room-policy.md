@@ -363,7 +363,6 @@ The format for delivery notifications and read receipts is described in {{?I-D.m
 Inside the JoinLinkPolicy are several fields that describe the behavior of new join links.
 
 If the `on_request` field is true, a maximum of one joining link will be persisted in the room policy; the client will need to fetch a joining link out-of-band or generate a valid one for itself before a new one can be generated.
-If present, the URI in `link_requests` can be used by the client to request an invite code.
 
 If the `on_request` field is false, multiple joining links can be generated and persisted.
 If links can be generated for multiple users, `multiuser` is true.
