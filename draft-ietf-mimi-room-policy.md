@@ -517,6 +517,7 @@ If `logging` is forbidden then the other fields are empty.
 If logging is required, the list of `logging_clients` needs to contain at least one logging URI.
 Each provider should have no more than one logging client at a time in a room.
 The `machine_readable_policy` and `human_readable_policy` fields optionally contain pointers to the owning provider's machine readable and human readable logging policies, respectively.
+A zero-length URI in either field means there is no pointer to that policy.
 If logging is optional and there is at least one `logging_client` then logging is active for the room.
 
 ~~~ tls
