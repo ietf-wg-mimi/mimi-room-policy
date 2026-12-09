@@ -188,6 +188,7 @@ PreAuthData is the format of the `data` field inside the ComponentData struct fo
 
 The individual `PreAuthRoleEntry` rules in `PreAuthData` are consulted one at a time.
 A `PreAuthRoleEntry` matches for a requester when every `Claim.claim_id` has a corresponding claim in the requester's MLS Credential which exactly matches the corresponding `claim_value`.
+A `PreAuthRoleEntry` with an empty `claimset` therefore matches every requester.
 When the rules in a Preauthorized users struct match multiple roles, the requesting client receives the first role which matches its claims.
 
 > **TODO**: refactor Claims
