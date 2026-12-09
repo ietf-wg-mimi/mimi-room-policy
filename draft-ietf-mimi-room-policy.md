@@ -266,7 +266,8 @@ The rest of the rules about membership (the bulk) are expressed using roles {{ro
 
 Rooms with `fixed_membership` set to true (fixed-membership rooms) have the list of participants specified when they are created.
 While clients of existing participants can be added, other users cannot be added, so none of its non-zero, non-banned roles can contain the `canAddParticipant` capability.
-Ordinary users cannot leave or be removed, however a user can remove all its clients from the associated MLS group.
+Participants cannot leave or be removed, so none of its non-zero, non-banned roles can contain the `canRemoveSelf` or `canRemoveParticipant` capability.
+However, a user can remove all its clients from the associated MLS group.
 The most common case of a fixed-membership room is a 1:1 conversation.
 This room membership style is used to implement Direct Message (DM) and Group DM features.
 Only a single fixed-membership room can exist for any unique set of participants.
